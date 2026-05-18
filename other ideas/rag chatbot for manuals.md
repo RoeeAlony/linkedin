@@ -1,0 +1,1 @@
+use gemini embedded 2 to create a better rag chatbot for manuals

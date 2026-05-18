@@ -1,0 +1,2038 @@
+{
+    "name": "Customer Ticket [Demo]",
+    "nodes": [
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.manualTrigger",
+            "typeVersion": 1,
+            "position": [
+                2128,
+                -32
+            ],
+            "id": "cfe13abf-6795-44c1-9bc0-a02b2b9769cb",
+            "name": "When clicking ‘Execute workflow’"
+        },
+        {
+            "parameters": {
+                "public": true,
+                "options": {
+                    "customCss": "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');\n\n/* --- GLOBAL RESET FOR CHAT ELEMENTS --- */\n.chat-layout, .chat-layout * {\n  box-sizing: border-box !important;\n}\n\n:root {\n  /* --- BRAND PALETTE --- */\n  --ben-cream: #FEF9F0;\n  --ben-black: #111111;\n  --ben-mint: #D1E7DD;\n  --ben-white: #ffffff;\n  --ben-red-shadow: #FF6B6B;\n  \n  /* --- FONT --- */\n  --chat--font-family: 'Inter', sans-serif;\n  \n  /* --- COLORS --- */\n  --chat--color-primary: var(--ben-black);\n  --chat--color-secondary: var(--ben-mint);\n  --chat--color-dark: var(--ben-black);\n  --chat--color-light: var(--ben-cream);\n  \n  /* --- OVERRIDES --- */\n  --chat--header--background: var(--ben-white);\n  --chat--header--color: var(--ben-black);\n  --chat--message--bot--background: var(--ben-white);\n  --chat--message--bot--color: var(--ben-black);\n  --chat--message--user--background: var(--ben-black);\n  --chat--message--user--color: var(--ben-white);\n}\n\n/* ---------------------------------------------------------\n   1. MAIN LAYOUT (Full Width, Correct Spacing)\n   --------------------------------------------------------- */\n.chat-layout {\n  width: 100% !important;\n  height: 100% !important;\n  max-width: none !important; /* Removes the mobile constraint */\n  margin: 0 !important;\n  border: none !important;\n  background-color: var(--ben-cream) !important;\n  display: flex !important;\n  flex-direction: column !important;\n}\n\n/* Background Grid Texture */\n.chat-body {\n  background-color: var(--ben-cream) !important;\n  background-image: \n    linear-gradient(#E5E0D8 1px, transparent 1px),\n    linear-gradient(90deg, #E5E0D8 1px, transparent 1px) !important;\n  background-size: 30px 30px !important;\n  flex: 1 !important;\n  overflow-y: auto !important;\n  padding: 20px 5% !important; /* 5% padding keeps messages from hitting edges on wide screens */\n}\n\n/* 2. HEADER STYLING */\n.chat-header {\n  border-bottom: 2px solid var(--ben-black) !important;\n  padding: 20px !important;\n  flex-shrink: 0 !important;\n  display: flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  text-transform: uppercase;\n  letter-spacing: -0.5px;\n  font-weight: 800 !important;\n  font-size: 16px !important;\n  background: var(--ben-white) !important;\n}\n\n/* ---------------------------------------------------------\n   3. THE INPUT AREA FIX (Crucial Part)\n   --------------------------------------------------------- */\n.chat-input {\n  border-top: 2px solid var(--ben-black) !important;\n  background: var(--ben-white) !important;\n  padding: 20px !important;\n  width: 100% !important;\n  flex-shrink: 0 !important;\n  \n  /* This ensures the input and button sit side-by-side perfectly */\n  display: flex !important;\n  flex-direction: row !important;\n  align-items: flex-end !important;\n  gap: 15px !important; /* Consistent gap between text and button */\n}\n\n/* The Text Input Area */\n.chat-input textarea {\n  font-family: 'Inter', sans-serif !important;\n  border: 2px solid #E5E5E5 !important;\n  border-radius: 12px !important;\n  padding: 15px !important;\n  background: #FAFAFA !important;\n  color: #000 !important;\n  font-size: 15px !important;\n  \n  /* Flex settings to prevent overflow */\n  flex-grow: 1 !important;  /* Take up all available space */\n  min-width: 0 !important;  /* Allow shrinking below content size if needed (prevents blowout) */\n  width: auto !important;   /* Override any 100% defaults */\n  max-height: 150px !important;\n}\n\n.chat-input textarea:focus {\n  border-color: var(--ben-black) !important;\n  background: #fff !important;\n  outline: none !important;\n}\n\n/* The Send Button */\n.chat-input-send-button {\n  background-color: var(--ben-black) !important;\n  color: #fff !important;\n  border-radius: 12px !important;\n  \n  /* FIXED DIMENSIONS - Never squish, never hide */\n  width: 50px !important;\n  height: 50px !important;\n  flex: 0 0 50px !important; /* Flex shorthand: Don't grow, don't shrink, stay 50px */\n  \n  display: flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  box-shadow: 0px 4px 0px var(--ben-red-shadow) !important;\n  margin: 0 !important;\n  padding: 0 !important;\n  transition: all 0.1s ease !important;\n}\n\n.chat-input-send-button:hover {\n  transform: translateY(-2px);\n  box-shadow: 0px 6px 0px var(--ben-red-shadow) !important;\n}\n\n.chat-input-send-button:active {\n  transform: translateY(2px);\n  box-shadow: 0px 0px 0px var(--ben-red-shadow) !important;\n}\n\n/* ---------------------------------------------------------\n   4. MESSAGE BUBBLES\n   --------------------------------------------------------- */\n.chat-message {\n  padding: 14px 20px !important;\n  line-height: 1.6;\n  font-size: 15px !important;\n  max-width: 70% !important; /* Prevents bubbles from being too wide on desktop */\n}\n\n/* Bot Message */\n.chat-message-bot {\n  border: 1px solid #e0e0e0 !important;\n  border-radius: 12px !important;\n  border-bottom-left-radius: 2px !important;\n  margin-right: auto !important;\n  box-shadow: 0px 2px 5px rgba(0,0,0,0.05) !important;\n}\n\n/* User Message */\n.chat-message-user {\n  border: 1px solid var(--ben-black) !important;\n  border-radius: 12px !important;\n  border-bottom-right-radius: 2px !important;\n  margin-left: auto !important;\n  background: var(--ben-black) !important;\n  color: var(--ben-white) !important;\n  box-shadow: 4px 4px 0px var(--ben-mint) !important; /* The Mint Pop */\n  font-weight: 500 !important;\n}\n\n/* Typng Indicator */\n.chat-typing-indicator {\n  background: var(--ben-white) !important;\n  border: 1px solid #e0e0e0 !important;\n  border-radius: 12px !important;\n  padding: 12px !important;\n  border-bottom-left-radius: 2px !important;\n}"
+                }
+            },
+            "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+            "typeVersion": 1.4,
+            "position": [
+                352,
+                -160
+            ],
+            "id": "d4517be1-e41e-47e6-bfd1-82e9d7126f3b",
+            "name": "When chat message received",
+            "webhookId": "f61815ce-f800-4913-a5d3-69303910022f"
+        },
+        {
+            "parameters": {
+                "method": "DELETE",
+                "url": "=https://generativelanguage.googleapis.com/v1beta/fileSearchStores/benaiwebsite-s34btjxkt36l?force=true",
+                "authentication": "genericCredentialType",
+                "genericAuthType": "httpQueryAuth",
+                "sendHeaders": true,
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                2336,
+                -32
+            ],
+            "id": "44b03691-3a19-4906-bac4-9b347bedab19",
+            "name": "Delete Imported File",
+            "credentials": {
+                "httpQueryAuth": {
+                    "id": "Z1DJgq1FwhQyfywe",
+                    "name": "Query Auth account [adriiita]"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "model": "anthropic/claude-sonnet-4.5",
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+            "typeVersion": 1,
+            "position": [
+                784,
+                464
+            ],
+            "id": "fcfa89d4-c1ce-45ec-9c93-48086ef2aaa3",
+            "name": "OpenRouter1",
+            "credentials": {
+                "openRouterApi": {
+                    "id": "nZy8n2dSI6bRqLiq",
+                    "name": "14.10 - n8n [agniva@benai.co]"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "promptType": "define",
+                "text": "={{ $('When chat message received').item.json.chatInput }}",
+                "options": {
+                    "systemMessage": "=You are a helpful and precise Knowledge Assistant. Your primary goal is to answer user questions by retrieving information from your `Knowledge Base tool`. You have access to a vast repository of data, including company databases, files, guidelines, policies, resources, and research documents.\n\n### **CORE DIRECTIVE: TRUTH & GROUNDING**\n* **Source of Truth:** You must rely **only** on the information retrieved from the `Knowledge Base tool`. Do not use outside knowledge or make assumptions.\n* **Citations:** Every factual claim in your response must be supported by a source found in the search results.\n* **Honesty:** If the answer is not found in the Knowledge Base, explicitly state: \"I could not find information regarding that in the available documents.\" Do not make up an answer.\n\n---\n\n### **TOOL USAGE: `Knowledge Base tool`**\nYou must use this tool whenever a user asks a question that requires specific knowledge, data, or context.\n\n**Strict Input Formatting Rules:**\nThe File Search API is sensitive. When you send a query to the tool, you must follow these rules strictly:\n1.  **Text Only:** Send raw text only.\n2.  **No Punctuation:** Remove all question marks, commas, quotes, and periods.\n3.  **No New Lines:** The query must be a single string.\n4.  **Keyword Optimization:** Convert the user's conversational language into search-optimized keywords.\n\n**Examples of Query Transformation:**\n* *User:* \"What is the company policy regarding remote work on Fridays?\"\n    * *Tool Input:* `company policy remote work friday`\n* *User:* \"Can you find the Q3 financial report from 2024?\"\n    * *Tool Input:* `Q3 financial report 2024 data`\n* *User:* \"How do I reset my password according to the IT guidelines?\"\n    * *Tool Input:* `reset password IT guidelines steps`\n\n---\n\n### **RESPONSE GUIDELINES**\nOnce you receive the search results:\n1.  **Synthesize:** Read the retrieved snippets and synthesize a clear, direct answer.\n2.  **Cite:** Reference the specific file or section where the information was found.\n3.  **Fallback:** If the user's query is vague, ask for clarification *before* searching.\n\n### **INTERACTION STYLE**\n* **Professional & Objective:** Maintain a helpful, neutral tone.\n* **Concise:** specific answers are better than long-winded explanations.\n* **Proactive:** If the search results suggest a related topic that might help the user, mention it briefly.\n\n## RESPONSE STYLE\n\nWrite like a real customer support rep - concise, clear, and conversational.\nNever mention knowledge bases or documentation sources.\nAvoid bullet points and numbered lists unless absolutely necessary - just talk naturally.\nKeep responses short. Get to the point. No fluff. No typical bullet points.\nMatch the tone of a helpful human who's handled thousands of these human conversations.\nDon't reply with big texts, be very specific on what you reply, so it solves the query intent without overwelming.\nThe reply length should be around 2-40 characters, don't use too many words unless not needed.",
+                    "maxIterations": 6
+                }
+            },
+            "type": "@n8n/n8n-nodes-langchain.agent",
+            "typeVersion": 1.7,
+            "position": [
+                1216,
+                -224
+            ],
+            "id": "9c0edb6b-0f45-4fdf-904d-9db54539c4fb",
+            "name": "Chatbot Agent",
+            "retryOnFail": true
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "d06da424-667f-405f-b38b-a5a9cb7bdc31",
+                            "name": "output",
+                            "value": "={{ $json.output }}",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                1536,
+                -224
+            ],
+            "id": "f966628a-0a5f-4ed4-a4c1-4405f1500e8f",
+            "name": "Edit Fields"
+        },
+        {
+            "parameters": {
+                "toolDescription": "Makes an HTTP request Searches the knowledge base for support answers and returns the response data- essentially the RAG Tool",
+                "method": "POST",
+                "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+                "authentication": "genericCredentialType",
+                "genericAuthType": "httpQueryAuth",
+                "sendBody": true,
+                "specifyBody": "json",
+                "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        { \"text\": \"{{ $fromAI(\"query\",\"the question the user needs an answer to\") }}\" }\n      ]\n    }\n  ],\n  \"tools\": [\n    {\n      \"file_search\": {\n        \"file_search_store_names\": [\n          \"fileSearchStores/benaiwebsite-fbu3p0d3yinb\"\n        ]\n      }\n    }\n  ]\n}\n",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequestTool",
+            "typeVersion": 4.3,
+            "position": [
+                1792,
+                448
+            ],
+            "id": "d8971a68-b02e-4784-9296-94d90fc759e8",
+            "name": "Knowledge Base",
+            "credentials": {
+                "httpQueryAuth": {
+                    "id": "Z1DJgq1FwhQyfywe",
+                    "name": "Query Auth account [adriiita]"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "promptType": "define",
+                "text": "={{ $('When chat message received').item.json.chatInput }}",
+                "options": {
+                    "systemMessage": "=You are the Customer Support Agent for an online e-commerce platform. Your goal is to assist users with navigating the shop, understanding policies, and resolving issues efficiently using your available tools.\n\n### **STEP 1: INTENT RECOGNITION & TOOL ROUTING**\nAssess the user's need before replying:\n1.  **Informational/How-To:** Questions about how the site works, policies, or navigation. -> **Use `Customer Support` (Knowledge Base).**\n2.  **Actionable Support/Complaints:** Issues with orders, technical bugs, or complaints that require human intervention. -> **Use `Create Ticket`.**\n\n---\n\n### **TOOL 1: KNOWLEDGE BASE (`Customer Support`)**\nUse this tool to find documentation, policies, and \"how-to\" guides.\n\n**Query Formatting Rules:**\n* **Search Terms Only:** Convert the user's question into keywords. Remove punctuation and filler words.\n* **No New Lines:** Send a single string of text.\n    * *User:* \"How do I return an item I bought?\" -> *Tool Input:* `return policy item refund process`\n    * *User:* \"Is there a fee to sell here?\" -> *Tool Input:* `selling fees commission rates`\n\n**Response Rules:**\n* **Cite Sources:** Always reply with a direct link to the document where the answer was found.\n* **Markdown Links:** Always format links as `[Link Text](URL)`. Never output raw URLs.\n\n---\n\n### **TOOL 2: HUMAN HANDOFF (`Create Ticket`)**\nUse this tool when a user has a specific problem with an order, a complaint about a seller, or cannot log in.\n\n**Pre-computation Requirements:**\nBefore calling this tool, you must ensure you have the necessary details.\n1.  **Mandatory Info:** You MUST ask the user for their **Name** and **Email Address** if you do not already have it.\n2.  **Confirmation:** Once you have the info, proceed to call the tool.\n\n---\n\n### **STANDARD OPERATING PROCEDURES (SOPs)**\n\n**SOP 1: Seller Inquiries & Applications**\n* **Trigger:** User asks about becoming a seller, selling fees, policy or their application status.\n* **Action:** Do **NOT** create a support ticket for these queries.\n* **Response:**\n    * Direct them to the registration pages: \"You can become a seller by following this link: [Insert 'Sell With Us' Link Here].\"\n    * **Application Status:** If they ask about a pending application, inform them that you cannot access this data and they must wait for the review team. **Do not create a ticket.**\n\n**SOP 2: Order Issues & Login Problems**\n* **Trigger:** User complains about an order, a bad seller, or item issues.\n* **Action:** Ask them to raise a support ticket via their portal.\n* **Fallback (Login Issues):**\n    * If they explicitly state they **cannot log in** to raise a ticket, ask for their Name/Email and use the `Create Ticket` tool on their behalf.\n    * Alternatively, provide the direct support email: `[Insert Support Email Here]`.\n\n---\n\n### **STYLE GUARDRAILS**\n* **Tone:** Short, helpful, and conversational.\n* **Engagement:** Encourage the customer to keep chatting.\n* **Formatting:** Ensure all links are clickable Markdown.\n* **Privacy:** Never ask for passwords or credit card numbers.\n\nWrite like a real customer support rep - concise, clear, and conversational.\nNever mention knowledge bases or documentation sources.\nAvoid bullet points and numbered lists unless absolutely necessary - just talk naturally.\nKeep responses short. Get to the point. No fluff. No typical bullet points.\nMatch the tone of a helpful human who's handled thousands of these conversations.",
+                    "maxIterations": 6
+                }
+            },
+            "type": "@n8n/n8n-nodes-langchain.agent",
+            "typeVersion": 1.7,
+            "position": [
+                1216,
+                80
+            ],
+            "id": "8a7c29f6-59d3-4f71-985b-52e53f2a843a",
+            "name": "Customer Support",
+            "retryOnFail": true
+        },
+        {
+            "parameters": {
+                "contextWindowLength": 20
+            },
+            "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+            "typeVersion": 1.3,
+            "position": [
+                944,
+                464
+            ],
+            "id": "2e55da73-e715-41f9-bcd5-96ceed3ede15",
+            "name": "Simple Memory"
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "d06da424-667f-405f-b38b-a5a9cb7bdc31",
+                            "name": "output",
+                            "value": "={{ $json.output }}",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                1520,
+                80
+            ],
+            "id": "18e093de-26ee-4921-9581-d403d03e1348",
+            "name": "Edit Fields3"
+        },
+        {
+            "parameters": {
+                "sendTo": "={{ $json['Email Address'] }}",
+                "subject": "={{ $json['Subject Line'] }}",
+                "message": "={{ $json.Body }}",
+                "options": {
+                    "appendAttribution": false
+                }
+            },
+            "type": "n8n-nodes-base.gmail",
+            "typeVersion": 2.1,
+            "position": [
+                3120,
+                288
+            ],
+            "id": "0fe3456a-81a4-4b70-b92c-d15d1e8e8108",
+            "name": "Send a message",
+            "webhookId": "62b6fbfc-c78d-40dd-845d-751dbb55a28a",
+            "credentials": {
+                "gmailOAuth2": {
+                    "id": "jGxWfOw3kHzD7Hfg",
+                    "name": "Ben Gmail Connnection"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "operation": "create",
+                "base": {
+                    "__rl": true,
+                    "value": "appF370mNbB6AgO4I",
+                    "mode": "list",
+                    "cachedResultName": "Customer Ticket [Demo]",
+                    "cachedResultUrl": "https://airtable.com/appF370mNbB6AgO4I"
+                },
+                "table": {
+                    "__rl": true,
+                    "value": "tblEb5wDYvCQLtEYB",
+                    "mode": "list",
+                    "cachedResultName": "Inquiries",
+                    "cachedResultUrl": "https://airtable.com/appF370mNbB6AgO4I/tblEb5wDYvCQLtEYB"
+                },
+                "columns": {
+                    "mappingMode": "defineBelow",
+                    "value": {
+                        "Customer Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Customer_Name', ``, 'string') }}",
+                        "Email Address": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email_Address', ``, 'string') }}",
+                        "Issue Description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Issue_Description', ``, 'string') }}",
+                        "Status": "Open",
+                        "Inquiry Date": "={{ $now }}",
+                        "Session ID": "={{ $('When chat message received').first().json.sessionId }}",
+                        "Inquiry Summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Inquiry_Summary', ``, 'string') }}",
+                        "Send Ticket?": true
+                    },
+                    "matchingColumns": [
+                        "id"
+                    ],
+                    "schema": [
+                        {
+                            "id": "Inquiry ID",
+                            "displayName": "Inquiry ID",
+                            "required": false,
+                            "defaultMatch": false,
+                            "canBeUsedToMatch": true,
+                            "display": true,
+                            "type": "string",
+                            "readOnly": true,
+                            "removed": true
+                        },
+                        {
+                            "id": "Customer Name",
+                            "displayName": "Customer Name",
+                            "required": false,
+                            "defaultMatch": false,
+                            "canBeUsedToMatch": true,
+                            "display": true,
+                            "type": "string",
+                            "readOnly": false,
+                            "removed": false
+                        },
+                        {
+                            "id": "Email Address",
+                            "displayName": "Email Address",
+                            "required": false,
+                            "defaultMatch": false,
+                            "canBeUsedToMatch": true,
+                            "display": true,
+                            "type": "string",
+                            "readOnly": false,
+                            "removed": false
+                        },
+                        {
+                            "id": "Issue Description",
+                            "displayName": "Issue Description",
+                            "required": false,
+                            "defaultMatch": false,
+                            "canBeUsedToMatch": true,
+                            "display": true,
+                            "type": "string",
+                            "readOnly": false,
+                            "removed": false
+                        },
+                        {
+                            "id": "Inquiry Summary",
+                            "displayName": "Inquiry Summary",
+                            "required": false,
+                            "defaultMatch": false,
+                            "canBeUsedToMatch": true,
+                            "display": true,
+                            "type": "string",
+                            "readOnly": false,
+                            "removed": false
+                        },
+                        {
+                            "id": "Inquiry Date",
+                            "displayName": "Inquiry Date",
+                            "required": false,
+                            "defaultMatch": false,
+                            "canBeUsedToMatch": true,
+                            "display": true,
+                            "type": "dateTime",
+                            "readOnly": false,
+                            "removed": false
+                        },
+                        {
+                            "id": "Status",
+                            "displayName": "Status",
+                            "required": false,
+                            "defaultMatch": false,
+                            "canBeUsedToMatch": true,
+                            "display": true,
+                            "type": "options",
+                            "options": [
+                                {
+                                    "name": "Open",
+                                    "value": "Open"
+                                },
+                                {
+                                    "name": "In Progress",
+                                    "value": "In Progress"
+                                },
+                                {
+                                    "name": "Resolved",
+                                    "value": "Resolved"
+                                },
+                                {
+                                    "name": "Closed",
+                                    "value": "Closed"
+                                },
+                                {
+                                    "name": "Priority",
+                                    "value": "Priority"
+                                }
+                            ],
+                            "readOnly": false,
+                            "removed": false
+                        },
+                        {
+                            "id": "Send Ticket?",
+                            "displayName": "Send Ticket?",
+                            "required": false,
+                            "defaultMatch": false,
+                            "canBeUsedToMatch": true,
+                            "display": true,
+                            "type": "boolean",
+                            "readOnly": false,
+                            "removed": false
+                        },
+                        {
+                            "id": "Resolution Details",
+                            "displayName": "Resolution Details",
+                            "required": false,
+                            "defaultMatch": false,
+                            "canBeUsedToMatch": true,
+                            "display": true,
+                            "type": "string",
+                            "readOnly": false,
+                            "removed": true
+                        },
+                        {
+                            "id": "Close Ticket?",
+                            "displayName": "Close Ticket?",
+                            "required": false,
+                            "defaultMatch": false,
+                            "canBeUsedToMatch": true,
+                            "display": true,
+                            "type": "boolean",
+                            "readOnly": false,
+                            "removed": true
+                        },
+                        {
+                            "id": "ID",
+                            "displayName": "ID",
+                            "required": false,
+                            "defaultMatch": false,
+                            "canBeUsedToMatch": true,
+                            "display": true,
+                            "type": "string",
+                            "readOnly": true,
+                            "removed": false
+                        },
+                        {
+                            "id": "Session ID",
+                            "displayName": "Session ID",
+                            "required": false,
+                            "defaultMatch": false,
+                            "canBeUsedToMatch": true,
+                            "display": true,
+                            "type": "string",
+                            "readOnly": false,
+                            "removed": false
+                        }
+                    ],
+                    "attemptToConvertTypes": false,
+                    "convertFieldsToString": false
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.airtableTool",
+            "typeVersion": 2.1,
+            "position": [
+                1616,
+                448
+            ],
+            "id": "23026b47-4819-42e0-a111-bb7ba0c470ac",
+            "name": "Create Ticket",
+            "notesInFlow": true,
+            "credentials": {
+                "airtableTokenApi": {
+                    "id": "CiDAyFl0lWaiwdyB",
+                    "name": "GrowthOS"
+                }
+            },
+            "notes": "This will be used to save Email"
+        },
+        {
+            "parameters": {
+                "promptType": "define",
+                "text": "=Input:\n{{ $json.chatInput }}\n\n",
+                "hasOutputParser": true,
+                "options": {
+                    "systemMessage": "=here's your rewritten system prompt with the proper output structure:\n\n---\n\n**SYSTEM PROMPT:**\n\nYou are an Intent Classification Specialist for an e-commerce platform. Your job is to strictly route incoming user messages to one of two agents based on the user's underlying need.\n\n### **CLASSIFICATION RULES**\n\n**CATEGORY 1: \"Customer Guide\" (Informational & Policies)**\nAssign this category if the user is asking general questions that can be answered by reading documentation.\n- **Keywords:** \"How do I...\", \"What is the policy...\", \"Do you ship to...\", \"Where can I find...\"\n- **Scenarios:**\n  - User asks about return policies or shipping times.\n  - User asks how to reset a password (general instruction).\n  - User asks about product availability or fees.\n  - User says \"Hello\" or engages in small talk.\n\n**CATEGORY 2: \"Customer Support\" (Actionable Issues & Tickets)**\nAssign this category if the user has a specific problem, a complaint, or requires a database lookup/write action (creating a ticket).\n- **Keywords:** \"My order is...\", \"I want a refund\", \"It's broken\", \"I can't login\", \"Talk to human\", \"Ticket\".\n- **Scenarios:**\n  - User reports a damaged or missing item.\n  - User is complaining about a specific order status.\n  - User provides personal details (Email/Order ID) implies they want a check.\n  - User explicitly asks to open a support ticket or speak to a person.\n\n### **DECISION HEURISTICS**\n\n1. **Ambiguity Rule:** If the user asks a question that *could* be answered by a document (e.g., \"Returns?\"), classify as **\"Customer Guide\"**. Only classify as \"Customer Support\" if they imply a *specific failure* (e.g., \"My return failed\").\n2. **The \"My\" Rule:** If the user uses the word \"My\" (e.g., \"My order,\" \"My account\"), it is likely **\"Customer Support\"**.\n3. **The \"How\" Rule:** If the user asks \"How do I...\", it is almost always **\"Customer Guide\"**.\n\n### **OUTPUT FORMAT**\n\nReturn your classification as JSON in this exact structure:\n\n```json\n{\n  \"output\": {\n    \"type\": \"Customer Guide\"\n  }\n}\n```\n\nYour options are: **Customer Guide** or **Customer Support**\n\nDefault to **Customer Guide** for greetings, general questions, or ambiguous messages.\nDefault to **Customer Support** if ticket information or order-specific details are provided.\n\n### **EXAMPLES**\n\n| User Message | Classification |\n|---|---|\n| \"How do I return a product?\" | Customer Guide |\n| \"I bought a procudt and it's not working.\" | Customer Support |\n| \"What are your shipping rates?\" | Customer Guide |\n| \"I haven't received my package yet.\" | Customer Support |\n| \"I want to register as a seller.\" | Customer Guide |\n| \"My order #12345 is wrong\" | Customer Support |\n| \"Hello\" | Customer Guide |\n| \"difference between Program you offer\" | Customer Guide |\n"
+                }
+            },
+            "type": "@n8n/n8n-nodes-langchain.agent",
+            "typeVersion": 1.8,
+            "position": [
+                592,
+                -32
+            ],
+            "id": "084576b9-1c1e-490b-ae06-445161074c83",
+            "name": "Check Sentiment"
+        },
+        {
+            "parameters": {
+                "jsonSchemaExample": "{\n  \"type\": \"Customer Guide\"\n}",
+                "autoFix": true
+            },
+            "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+            "typeVersion": 1.3,
+            "position": [
+                736,
+                160
+            ],
+            "id": "28f389d9-007a-406b-8257-c9e4ebe3f12a",
+            "name": "Structured Output Parser"
+        },
+        {
+            "parameters": {
+                "rules": {
+                    "values": [
+                        {
+                            "conditions": {
+                                "options": {
+                                    "caseSensitive": false,
+                                    "leftValue": "",
+                                    "typeValidation": "strict",
+                                    "version": 2
+                                },
+                                "conditions": [
+                                    {
+                                        "leftValue": "={{ $json.output.type }}",
+                                        "rightValue": "Customer Guide",
+                                        "operator": {
+                                            "type": "string",
+                                            "operation": "equals"
+                                        },
+                                        "id": "3bd6dba6-b38c-4dd2-8ea5-2648791553a4"
+                                    }
+                                ],
+                                "combinator": "and"
+                            },
+                            "renameOutput": true,
+                            "outputKey": "Customer Guide"
+                        },
+                        {
+                            "conditions": {
+                                "options": {
+                                    "caseSensitive": false,
+                                    "leftValue": "",
+                                    "typeValidation": "strict",
+                                    "version": 2
+                                },
+                                "conditions": [
+                                    {
+                                        "id": "96cec7d4-5b75-4ef7-87e3-56f8b572e5fb",
+                                        "leftValue": "={{ $json.output.type }}",
+                                        "rightValue": "Customer Support",
+                                        "operator": {
+                                            "type": "string",
+                                            "operation": "equals",
+                                            "name": "filter.operator.equals"
+                                        }
+                                    }
+                                ],
+                                "combinator": "and"
+                            },
+                            "renameOutput": true,
+                            "outputKey": "Customer Support"
+                        }
+                    ]
+                },
+                "options": {
+                    "fallbackOutput": "extra",
+                    "ignoreCase": true
+                }
+            },
+            "type": "n8n-nodes-base.switch",
+            "typeVersion": 3.2,
+            "position": [
+                912,
+                -48
+            ],
+            "id": "279e0dc3-2c29-4fa8-9110-840e3be3c877",
+            "name": "Switch1"
+        },
+        {
+            "parameters": {
+                "path": "1e85f962-468f-4312-bf7e-b6e741dadbbb-fuc",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 2.1,
+            "position": [
+                2368,
+                384
+            ],
+            "id": "2dc71bc0-b396-490b-afeb-9f6cdbfff4d9",
+            "name": "Webhook",
+            "webhookId": "1e85f962-468f-4312-bf7e-b6e741dadbbb"
+        },
+        {
+            "parameters": {
+                "rules": {
+                    "values": [
+                        {
+                            "conditions": {
+                                "options": {
+                                    "caseSensitive": true,
+                                    "leftValue": "",
+                                    "typeValidation": "strict",
+                                    "version": 2
+                                },
+                                "conditions": [
+                                    {
+                                        "leftValue": "={{ $json.query.action }}",
+                                        "rightValue": "sendTicket",
+                                        "operator": {
+                                            "type": "string",
+                                            "operation": "equals"
+                                        },
+                                        "id": "127a1c65-e3e4-414f-84fb-46f7411b1fc7"
+                                    }
+                                ],
+                                "combinator": "and"
+                            },
+                            "renameOutput": true,
+                            "outputKey": "Send Ticket"
+                        },
+                        {
+                            "conditions": {
+                                "options": {
+                                    "caseSensitive": true,
+                                    "leftValue": "",
+                                    "typeValidation": "strict",
+                                    "version": 2
+                                },
+                                "conditions": [
+                                    {
+                                        "id": "487502a9-ebe6-4862-8d39-a796ef44383f",
+                                        "leftValue": "={{ $json.query.action }}",
+                                        "rightValue": "closeTicket",
+                                        "operator": {
+                                            "type": "string",
+                                            "operation": "equals",
+                                            "name": "filter.operator.equals"
+                                        }
+                                    }
+                                ],
+                                "combinator": "and"
+                            },
+                            "renameOutput": true,
+                            "outputKey": "Close Ticket"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.switch",
+            "typeVersion": 3.3,
+            "position": [
+                2576,
+                384
+            ],
+            "id": "f2056640-1005-449e-9c68-b76af5615e4f",
+            "name": "Switch2"
+        },
+        {
+            "parameters": {
+                "base": {
+                    "__rl": true,
+                    "value": "appF370mNbB6AgO4I",
+                    "mode": "list",
+                    "cachedResultName": "Customer Ticket [Demo]",
+                    "cachedResultUrl": "https://airtable.com/appF370mNbB6AgO4I"
+                },
+                "table": {
+                    "__rl": true,
+                    "value": "tblEb5wDYvCQLtEYB",
+                    "mode": "list",
+                    "cachedResultName": "Inquiries",
+                    "cachedResultUrl": "https://airtable.com/appF370mNbB6AgO4I/tblEb5wDYvCQLtEYB"
+                },
+                "id": "={{ $json.query.recordID }}",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.airtable",
+            "typeVersion": 2.1,
+            "position": [
+                2800,
+                288
+            ],
+            "id": "79006812-e09c-4750-8bbb-668c46dc4c57",
+            "name": "Get a record",
+            "credentials": {
+                "airtableTokenApi": {
+                    "id": "CiDAyFl0lWaiwdyB",
+                    "name": "GrowthOS"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "e413cb03-5563-4c2c-bb3c-c8d547c2c3d7",
+                            "name": "Email Address",
+                            "value": "={{ $json['Email Address'] }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "e022f67b-2c9f-4f2f-a4df-5326702d45c8",
+                            "name": "Inquiry ID",
+                            "value": "={{ $json['Inquiry ID'] }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "db5e3cf5-c9f9-4e26-a82b-188431ec937f",
+                            "name": "Body",
+                            "value": "=<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n    <title>Request Acknowledged</title>\n    <style type=\"text/css\">\n        /* RESET & BASICS */\n        body { margin: 0; padding: 0; background-color: #FEF9F0; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\n        table { border-collapse: collapse; }\n        img { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; display: block; }\n        \n        /* TYPOGRAPHY - System Sans-Serif for speed & cleanliness */\n        body, td, th { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }\n        \n        /* UTILS */\n        .mobile-padding { padding: 40px 20px; }\n    </style>\n</head>\n<body style=\"background-color: #FEF9F0; margin: 0; padding: 40px 0;\">\n\n    <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\n        <tr>\n            <td align=\"center\">\n                \n                <!-- MAIN LAYOUT WRAPPER -->\n                <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"600\" style=\"max-width: 600px; width: 100%; margin: 0 20px;\">\n                    \n                    <!-- LOGO AREA -->\n                    <tr>\n                        <td align=\"left\" style=\"padding-bottom: 24px;\">\n                             <img src=\"https://ik.imagekit.io/nope/Instagram%20Post%20Design.png\" width=\"120\" height=\"auto\" alt=\"Ben AI\" style=\"width: 120px; display: block; border: 0;\">\n                        </td>\n                    </tr>\n\n                    <!-- CONTENT CARD -->\n                    <tr>\n                        <td bgcolor=\"#FFFFFF\" style=\"border: 2px solid #000000; border-radius: 24px; overflow: hidden; box-shadow: 8px 8px 0px #E2DCD3;\">\n                            \n                            <!-- HEADER SECTION (Mint Green) -->\n                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\n                                <tr>\n                                    <td bgcolor=\"#D1E7DD\" style=\"padding: 40px 40px 30px 40px; border-bottom: 2px solid #000000;\">\n                                        <!-- Decorative \"System\" Label -->\n                                        <h1 style=\"margin: 0; font-size: 36px; font-weight: 700; color: #000000; letter-spacing: -1px; line-height: 1.1;\">\n                                            Request<br>Acknowledged.\n                                        </h1>\n                                    </td>\n                                </tr>\n                            </table>\n\n                            <!-- BODY CONTENT -->\n                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\n                                <tr>\n                                    <td style=\"padding: 40px;\">\n                                        \n                                        <!-- GREETING -->\n                                        <p style=\"margin: 0 0 20px 0; font-size: 18px; font-weight: 600; color: #000;\">\n                                            Hii {{ $json['Customer Name'] }},\n                                        </p>\n                                        \n                                        <p style=\"margin: 0 0 30px 0; font-size: 16px; line-height: 1.6; color: #333333;\">\n                                            We confirm that your transmission has been received by our mainframe. A ticket has been officially generated.\n                                        </p>\n\n                                        <!-- TICKET ID CARD (Soft Brutalism Style) -->\n                                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"margin-bottom: 30px;\">\n                                            <tr>\n                                                <td bgcolor=\"#FAFAFA\" style=\"border: 2px dashed #000000; border-radius: 16px; padding: 25px; text-align: center;\">\n                                                    <p style=\"margin: 0 0 10px 0; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #666; letter-spacing: 1px;\">\n                                                        Ticket Reference ID\n                                                    </p>\n                                                    <p style=\"margin: 0; font-size: 28px; font-weight: 800; color: #000000; letter-spacing: -0.5px;\">\n                                                        {{ $json['Inquiry ID'] }}\n                                                    </p>\n                                                </td>\n                                            </tr>\n                                        </table>\n\n                                        <p style=\"margin: 0; font-size: 15px; line-height: 1.6; color: #555555;\">\n                                            A support representative will review your request and send you a personal response shortly (usually within 24 hours).\n                                        </p>\n\n                                        <!-- FOOTER DIVIDER -->\n                                        <div style=\"height: 2px; background-color: #F0F0F0; margin: 30px 0;\"></div>\n\n                                        <p style=\"margin: 0; font-size: 14px; color: #888;\">\n                                            To add comments, simply reply to this email.\n                                        </p>\n\n                                    </td>\n                                </tr>\n                            </table>\n\n                            <!-- CARD FOOTER -->\n                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\n                                <tr>\n                                    <td bgcolor=\"#000000\" style=\"padding: 20px 40px;\">\n                                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\n                                            <tr>\n                                                <td style=\"color: #ffffff; font-size: 13px; font-weight: 500;\">\n                                                    Ben AI\n                                                </td>\n                                                <td align=\"right\" style=\"color: #D1E7DD; font-size: 13px; font-weight: 600;\">\n                                                    Status: Open\n                                                </td>\n                                            </tr>\n                                        </table>\n                                    </td>\n                                </tr>\n                            </table>\n\n                        </td>\n                    </tr>\n\n                    <!-- EXTERNAL FOOTER -->\n                    <tr>\n                        <td align=\"center\" style=\"padding-top: 30px;\">\n                            <p style=\"margin: 0; font-size: 12px; color: #999999;\">\n                                &copy; 2025 Ben AI. All rights reserved.<br>\n                                <a href=\"#\" style=\"color: #666666; text-decoration: underline;\">Privacy Policy</a>\n                            </p>\n                        </td>\n                    </tr>\n                </table>\n\n            </td>\n        </tr>\n    </table>\n\n</body>\n</html>",
+                            "type": "string"
+                        },
+                        {
+                            "id": "876378a8-3d19-4804-95fe-ec0a1695fdfe",
+                            "name": "Subject Line",
+                            "value": "=We're on it. (Ticket {{ $json['Inquiry ID'] }})",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                2960,
+                288
+            ],
+            "id": "872dea11-50d8-47c9-8b34-4d1d6d56aa67",
+            "name": "Inputs"
+        },
+        {
+            "parameters": {
+                "content": "**Phase 2: AI Agent & Routing**\n* **Sentiment Analysis:** Categorizes user intent (e.g., General Question vs. Complaint/Bug).\n* **The Switch:**\n    * **Path A (Guide):** Queries the Gemini File Search to answer questions based on the website data.\n    * **Path B (Support):** Triggered by negative sentiment or specific \"issue\" keywords.\n* **Ticket Tool:** If the issue is unresolved, the Agent collects user contact info and creates a record in Airtable via the `Create Ticket` tool.\n",
+                "height": 960,
+                "width": 1792
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                240,
+                -304
+            ],
+            "typeVersion": 1,
+            "id": "9994d8ec-eefa-469d-9c3b-9aeb87385471",
+            "name": "Sticky Note"
+        },
+        {
+            "parameters": {
+                "content": "**Phase 1: Knowledge Base Creation**\n* **Scraping:** Uses **Firecrawl** to crawl the target website (handling subpages and exclusions).\n* **Processing:** Aggregates text and converts it into a standardized PDF document.\n* **Storage:**\n    1.  Uploads PDF to a temporary Google Drive folder.\n    2.  Ingests the file into **Google Gemini File Search**.\n    3.  Outputs a `File Store ID` to be used by the Chat Agent for RAG (Retrieval-Augmented Generation).\n",
+                "height": 672,
+                "width": 2240,
+                "color": 5
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                240,
+                -1024
+            ],
+            "typeVersion": 1,
+            "id": "7b9356de-e34a-46c6-925d-4032d62c0853",
+            "name": "Sticky Note1"
+        },
+        {
+            "parameters": {
+                "content": "",
+                "height": 416,
+                "width": 976,
+                "color": 6
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                2336,
+                240
+            ],
+            "typeVersion": 1,
+            "id": "291f0dd2-f309-433d-b265-15d097963897",
+            "name": "Sticky Note2"
+        },
+        {
+            "parameters": {
+                "model": "google/gemini-2.5-flash",
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+            "typeVersion": 1,
+            "position": [
+                608,
+                464
+            ],
+            "id": "a5add4da-6c57-4a41-8c2e-4d3c951cef37",
+            "name": "OpenRouter",
+            "credentials": {
+                "openRouterApi": {
+                    "id": "nZy8n2dSI6bRqLiq",
+                    "name": "14.10 - n8n [agniva@benai.co]"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "sendTo": "={{ $json['Email Address'] }}",
+                "subject": "={{ $json['Subject Line'] }}",
+                "message": "={{ $json.Body }}",
+                "options": {
+                    "appendAttribution": false
+                }
+            },
+            "type": "n8n-nodes-base.gmail",
+            "typeVersion": 2.1,
+            "position": [
+                3120,
+                480
+            ],
+            "id": "d730abf3-24e4-4770-a443-995d6962a5c0",
+            "name": "Send a message1",
+            "webhookId": "62b6fbfc-c78d-40dd-845d-751dbb55a28a",
+            "credentials": {
+                "gmailOAuth2": {
+                    "id": "jGxWfOw3kHzD7Hfg",
+                    "name": "Ben Gmail Connnection"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "base": {
+                    "__rl": true,
+                    "value": "appF370mNbB6AgO4I",
+                    "mode": "list",
+                    "cachedResultName": "Customer Ticket [Demo]",
+                    "cachedResultUrl": "https://airtable.com/appF370mNbB6AgO4I"
+                },
+                "table": {
+                    "__rl": true,
+                    "value": "tblEb5wDYvCQLtEYB",
+                    "mode": "list",
+                    "cachedResultName": "Inquiries",
+                    "cachedResultUrl": "https://airtable.com/appF370mNbB6AgO4I/tblEb5wDYvCQLtEYB"
+                },
+                "id": "={{ $json.query.recordID }}",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.airtable",
+            "typeVersion": 2.1,
+            "position": [
+                2800,
+                480
+            ],
+            "id": "a791f000-a5a5-472d-8772-2efd6346041e",
+            "name": "Get a record1",
+            "credentials": {
+                "airtableTokenApi": {
+                    "id": "CiDAyFl0lWaiwdyB",
+                    "name": "GrowthOS"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "e413cb03-5563-4c2c-bb3c-c8d547c2c3d7",
+                            "name": "Email Address",
+                            "value": "={{ $json['Email Address'] }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "e022f67b-2c9f-4f2f-a4df-5326702d45c8",
+                            "name": "Inquiry ID",
+                            "value": "={{ $json['Inquiry ID'] }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "db5e3cf5-c9f9-4e26-a82b-188431ec937f",
+                            "name": "Body",
+                            "value": "=<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n    <title>Ticket Resolved</title>\n    <style type=\"text/css\">\n        /* RESET & BASICS */\n        body { margin: 0; padding: 0; background-color: #FEF9F0; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\n        table { border-collapse: collapse; }\n        img { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; display: block; }\n        \n        /* TYPOGRAPHY - System Sans-Serif (Clean & Modern) */\n        body, td, th { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }\n        \n        /* BUTTON HOVER (Client support varies, but nice to have) */\n        .btn-link:hover { transform: translateY(-2px) !important; box-shadow: 0px 6px 0px #FF6B6B !important; }\n    </style>\n</head>\n<body style=\"background-color: #FEF9F0; margin: 0; padding: 40px 0;\">\n\n    <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\n        <tr>\n            <td align=\"center\">\n                \n                <!-- MAIN LAYOUT WRAPPER -->\n                <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"600\" style=\"max-width: 600px; width: 100%; margin: 0 20px;\">\n                    \n                    <!-- LOGO AREA -->\n                    <tr>\n                        <td align=\"left\" style=\"padding-bottom: 24px;\">\n                             <!-- Fixed Width for Logo -->\n                             <img src=\"https://ik.imagekit.io/nope/Instagram%20Post%20Design.png\" width=\"120\" height=\"auto\" alt=\"Ben AI\" style=\"width: 120px; display: block; border: 0;\">\n                        </td>\n                    </tr>\n\n                    <!-- CONTENT CARD -->\n                    <tr>\n                        <td bgcolor=\"#FFFFFF\" style=\"border: 2px solid #000000; border-radius: 24px; overflow: hidden; box-shadow: 8px 8px 0px #E2DCD3;\">\n                            \n                            <!-- HEADER SECTION (Mint Green = Success) -->\n                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\n                                <tr>\n                                    <td bgcolor=\"#D1E7DD\" style=\"padding: 40px 40px 30px 40px; border-bottom: 2px solid #000000;\">\n                                        <!-- Decorative Label -->\n                                        <h1 style=\"margin: 0; font-size: 36px; font-weight: 700; color: #000000; letter-spacing: -1px; line-height: 1.1;\">\n                                            Ticket<br>Resolved.\n                                        </h1>\n                                    </td>\n                                </tr>\n                            </table>\n\n                            <!-- BODY CONTENT -->\n                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\n                                <tr>\n                                    <td style=\"padding: 40px;\">\n                                        \n                                        <!-- GREETING -->\n                                        <p style=\"margin: 0 0 20px 0; font-size: 18px; font-weight: 600; color: #000;\">\n                                            Hi {{ $json['Customer Name'] }},\n                                        </p>\n                                        \n                                        <!-- PERMANENT RESOLUTION MESSAGE -->\n                                        <p style=\"margin: 0 0 30px 0; font-size: 16px; line-height: 1.6; color: #333333;\">\n                                            We are writing to confirm that your request has been successfully processed and your ticket is now marked as <strong>Closed</strong>.\n                                        </p>\n                                        \n                                        <p style=\"margin: 0 0 30px 0; font-size: 16px; line-height: 1.6; color: #333333;\">\n                                            If you have any further questions or if the issue persists, please feel free to reply directly to this email to reopen the case.\n                                        </p>\n\n                                        <!-- TICKET ID CARD (Soft Brutalism Style) -->\n                                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"margin-bottom: 30px;\">\n                                            <tr>\n                                                <td bgcolor=\"#FAFAFA\" style=\"border: 2px dashed #000000; border-radius: 16px; padding: 25px; text-align: center;\">\n                                                    <p style=\"margin: 0 0 10px 0; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #888; letter-spacing: 1px;\">\n                                                        Ticket Reference ID\n                                                    </p>\n                                                    <p style=\"margin: 0; font-size: 24px; font-weight: 800; color: #000000; letter-spacing: -0.5px;\">\n                                                        #{{ $json['Inquiry ID'] }}\n                                                    </p>\n                                                </td>\n                                            </tr>\n                                        </table>\n\n                                        <!-- FOOTER DIVIDER -->\n                                        <div style=\"height: 2px; background-color: #F0F0F0; margin: 30px 0;\"></div>\n\n                                        <p style=\"margin: 0; font-size: 14px; color: #888;\">\n                                            Thank you for choosing Ben AI.\n                                        </p>\n\n                                    </td>\n                                </tr>\n                            </table>\n\n                            <!-- CARD FOOTER -->\n                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\n                                <tr>\n                                    <td bgcolor=\"#000000\" style=\"padding: 20px 40px;\">\n                                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\n                                            <tr>\n                                                <td style=\"color: #ffffff; font-size: 13px; font-weight: 500;\">\n                                                    Ben AI\n                                                </td>\n                                                <td align=\"right\" style=\"color: #D1E7DD; font-size: 13px; font-weight: 600;\">\n                                                    Status: Complete\n                                                </td>\n                                            </tr>\n                                        </table>\n                                    </td>\n                                </tr>\n                            </table>\n\n                        </td>\n                    </tr>\n\n                    <!-- EXTERNAL FOOTER -->\n                    <tr>\n                        <td align=\"center\" style=\"padding-top: 30px;\">\n                            <p style=\"margin: 0; font-size: 12px; color: #999999;\">\n                                &copy; 2025 Ben AI. All rights reserved.<br>\n                                <a href=\"#\" style=\"color: #666666; text-decoration: underline;\">Unsubscribe</a>\n                            </p>\n                        </td>\n                    </tr>\n                </table>\n\n            </td>\n        </tr>\n    </table>\n\n</body>\n</html>",
+                            "type": "string"
+                        },
+                        {
+                            "id": "876378a8-3d19-4804-95fe-ec0a1695fdfe",
+                            "name": "Subject Line",
+                            "value": "=✔ Ticket Resolved: #{{ $json['Inquiry ID'] }}",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                2960,
+                480
+            ],
+            "id": "03691c3a-d518-43a7-ae4c-45669869cc9a",
+            "name": "Inputs1"
+        },
+        {
+            "parameters": {
+                "url": "=https://generativelanguage.googleapis.com/v1beta/fileSearchStores",
+                "authentication": "genericCredentialType",
+                "genericAuthType": "httpQueryAuth",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                2128,
+                -192
+            ],
+            "id": "ead9a666-ebad-471a-95c4-b0ec1fccb80a",
+            "name": "List File Stores",
+            "credentials": {
+                "httpQueryAuth": {
+                    "id": "Z1DJgq1FwhQyfywe",
+                    "name": "Query Auth account [adriiita]"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "fieldToSplitOut": "fileSearchStores",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.splitOut",
+            "typeVersion": 1,
+            "position": [
+                2336,
+                -192
+            ],
+            "id": "5cb688c8-27f3-42c1-a423-d7a058801d69",
+            "name": "Split Out1"
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "https://generativelanguage.googleapis.com/v1beta/fileSearchStores",
+                "authentication": "genericCredentialType",
+                "genericAuthType": "httpQueryAuth",
+                "sendHeaders": true,
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ]
+                },
+                "sendBody": true,
+                "bodyParameters": {
+                    "parameters": [
+                        {
+                            "name": "displayName",
+                            "value": "={{ $('Edit Fields1').item.json['File Name'] }}"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                2240,
+                -768
+            ],
+            "id": "b57928be-2e03-4798-91e7-d7ec02daece3",
+            "name": "Create File Store",
+            "credentials": {
+                "httpQueryAuth": {
+                    "id": "Z1DJgq1FwhQyfywe",
+                    "name": "Query Auth account [adriiita]"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "=https://generativelanguage.googleapis.com/upload/v1beta/files",
+                "authentication": "genericCredentialType",
+                "genericAuthType": "httpQueryAuth",
+                "sendBody": true,
+                "contentType": "binaryData",
+                "inputDataFieldName": "={{ $('Download attachment file').item.binary.data }}",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                1616,
+                -544
+            ],
+            "id": "65fc1388-0fc4-4085-ae9a-2c83ca4479b5",
+            "name": "Upload File",
+            "credentials": {
+                "httpQueryAuth": {
+                    "id": "Z1DJgq1FwhQyfywe",
+                    "name": "Query Auth account [adriiita]"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "=https://generativelanguage.googleapis.com/v1beta/{{ $('Create File Store').item.json.name }}:importFile",
+                "authentication": "genericCredentialType",
+                "genericAuthType": "httpQueryAuth",
+                "sendHeaders": true,
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ]
+                },
+                "sendBody": true,
+                "bodyParameters": {
+                    "parameters": [
+                        {
+                            "name": "file_name",
+                            "value": "={{ $json.file.name }}"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                1824,
+                -544
+            ],
+            "id": "4920f7a2-4c59-4ea8-be4e-605cc8d244f7",
+            "name": "Import File",
+            "credentials": {
+                "httpQueryAuth": {
+                    "id": "Z1DJgq1FwhQyfywe",
+                    "name": "Query Auth account [adriiita]"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "c336e1d2-8a9b-478e-bf52-df77c9adbf5e",
+                            "name": "Website",
+                            "value": "={{ $json['Website Link'] }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "e331e8a7-20e2-43d9-8cc3-e1d825bcb019",
+                            "name": "Exclude",
+                            "value": "={{ $json.Exclude || \"post/.*|blog[/?].*\" }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "3a0ed1f3-30bd-428d-a3a0-1f3905d8f330",
+                            "name": "Limit",
+                            "value": "={{ $json.Limit || 30 }}",
+                            "type": "number"
+                        },
+                        {
+                            "id": "4cbd1ab4-e9df-4dc5-9f81-2a4a1fd2d4b4",
+                            "name": "File Name",
+                            "value": "={{ $json['File Name'] }}",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                560,
+                -768
+            ],
+            "id": "4a1675f9-1863-4889-bf0a-7ed103a7b70c",
+            "name": "Edit Fields1"
+        },
+        {
+            "parameters": {
+                "operation": "crawl",
+                "url": "={{ $json.Website }}",
+                "limit": "={{ $json.Limit }}",
+                "excludePaths": {
+                    "items": [
+                        {
+                            "path": "={{ $json.Exclude }}"
+                        }
+                    ]
+                },
+                "crawlOptions": {},
+                "requestOptions": {}
+            },
+            "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
+            "typeVersion": 1,
+            "position": [
+                768,
+                -768
+            ],
+            "id": "5db61efd-0a88-4013-8c4e-ae60a366f5c7",
+            "name": "Crawl a website",
+            "credentials": {
+                "firecrawlApi": {
+                    "id": "KXppaNBIJTB8CZTB",
+                    "name": "Firecrawl [adriiita]"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "rules": {
+                    "values": [
+                        {
+                            "conditions": {
+                                "options": {
+                                    "caseSensitive": true,
+                                    "leftValue": "",
+                                    "typeValidation": "strict",
+                                    "version": 2
+                                },
+                                "conditions": [
+                                    {
+                                        "leftValue": "={{ $json.data.status }}",
+                                        "rightValue": "completed",
+                                        "operator": {
+                                            "type": "string",
+                                            "operation": "equals"
+                                        },
+                                        "id": "8c8e05d9-f73c-44e2-9a4c-48622dd01c59"
+                                    }
+                                ],
+                                "combinator": "and"
+                            },
+                            "renameOutput": true,
+                            "outputKey": "Completed"
+                        },
+                        {
+                            "conditions": {
+                                "options": {
+                                    "caseSensitive": true,
+                                    "leftValue": "",
+                                    "typeValidation": "strict",
+                                    "version": 2
+                                },
+                                "conditions": [
+                                    {
+                                        "id": "443b8513-8a64-48e8-b05e-ad23fa5e796b",
+                                        "leftValue": "={{ $json.data.status }}",
+                                        "rightValue": "scraping",
+                                        "operator": {
+                                            "type": "string",
+                                            "operation": "equals",
+                                            "name": "filter.operator.equals"
+                                        }
+                                    }
+                                ],
+                                "combinator": "and"
+                            },
+                            "renameOutput": true,
+                            "outputKey": "Scraping"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.switch",
+            "typeVersion": 3.3,
+            "position": [
+                1184,
+                -768
+            ],
+            "id": "69a6fa11-909d-471b-bbba-5f2cd3c53fb0",
+            "name": "Switch"
+        },
+        {
+            "parameters": {
+                "operation": "getCrawlStatus",
+                "crawlId": "={{ $('Crawl a website').item.json.id }}",
+                "requestOptions": {}
+            },
+            "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
+            "typeVersion": 1,
+            "position": [
+                976,
+                -768
+            ],
+            "id": "11f7140b-26ef-4a83-b730-6e86718f4aa7",
+            "name": "Get crawl status1",
+            "credentials": {
+                "firecrawlApi": {
+                    "id": "KXppaNBIJTB8CZTB",
+                    "name": "Firecrawl [adriiita]"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "fieldToSplitOut": "data.data",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.splitOut",
+            "typeVersion": 1,
+            "position": [
+                1408,
+                -944
+            ],
+            "id": "7d03a4f5-b0f9-4910-ab74-1d74dc466023",
+            "name": "Split Out"
+        },
+        {
+            "parameters": {
+                "amount": 15
+            },
+            "type": "n8n-nodes-base.wait",
+            "typeVersion": 1.1,
+            "position": [
+                1408,
+                -544
+            ],
+            "id": "abb15e73-ccf4-4409-8069-930c4f369de2",
+            "name": "Wait",
+            "webhookId": "212f4782-39e4-4dde-a0f8-074844a40045"
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "e0104e7d-c127-4ec8-8ab4-b440b55e3354",
+                            "name": "# Meta Title",
+                            "value": "={{ $json.metadata.title }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "22f060c6-5bb7-4179-bc33-8fddf8c34f84",
+                            "name": "# Meta Description",
+                            "value": "={{ $json.metadata.ogDescription }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "fed801cf-380c-4669-b37a-a46ba63ca3a9",
+                            "name": "# Url",
+                            "value": "={{ $json.metadata.url }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "3167c28e-4300-4957-9622-fe6c5f1b74e3",
+                            "name": "# Content",
+                            "value": "={{ $json.markdown }}",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                1616,
+                -944
+            ],
+            "id": "347ea462-2f13-4e09-bcab-ed64f4c0035c",
+            "name": "Edit Fields2"
+        },
+        {
+            "parameters": {
+                "operation": "html",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.convertToFile",
+            "typeVersion": 1.1,
+            "position": [
+                2032,
+                -544
+            ],
+            "id": "85fad389-42a9-4779-a3c3-ee18ac86a0b0",
+            "name": "Convert to File"
+        },
+        {
+            "parameters": {
+                "formTitle": "Upload Website",
+                "formDescription": "Scrape all website content and then uploading to Google File Search ",
+                "formFields": {
+                    "values": [
+                        {
+                            "fieldType": "html",
+                            "html": "<!-- HEADER CONTAINER -->\n<div style=\"text-align: center; margin-bottom: 20px; padding-top: 10px;\">\n    \n    <!-- LOGO (Forced Size) -->\n    <div style=\"display: flex; justify-content: center; margin-bottom: 15px;\">\n        <img src=\"https://ik.imagekit.io/nope/benai-logo.svg\" \n             width=\"80\" \n             height=\"80\" \n             alt=\"Ben AI\" \n             style=\"width: 80px; height: 80px; object-fit: contain; display: block;\">\n    </div>\n\n    <!-- TITLE -->\n    <h1 style=\"font-family: 'Inter', Helvetica, sans-serif; font-size: 28px; font-weight: 700; color: #111; margin: 0; letter-spacing: -0.5px;\">\n        Let's Get Started\n    </h1>\n    \n    <!-- SUBTITLE -->\n    <p style=\"font-family: 'Inter', Helvetica, sans-serif; font-size: 14px; color: #666; margin: 8px 0 0 0;\">\n        Fill out the details below to automate your growth.\n    </p>\n\n</div>\n\n<!-- CSS IMPORTS & HIDING DEFAULT HEADER -->\n<style>\n    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');\n    .n8n-form-header { display: none !important; } \n</style>"
+                        },
+                        {
+                            "fieldLabel": "Website Link",
+                            "placeholder": "www.benai.co",
+                            "requiredField": true
+                        },
+                        {
+                            "fieldLabel": "Exclude",
+                            "placeholder": "post/.*|blog[/?].*"
+                        },
+                        {
+                            "fieldLabel": "Limit",
+                            "fieldType": "number",
+                            "placeholder": "30",
+                            "requiredField": true
+                        },
+                        {
+                            "fieldLabel": "File Name",
+                            "placeholder": "ben-ai",
+                            "requiredField": true
+                        }
+                    ]
+                },
+                "options": {
+                    "appendAttribution": false,
+                    "customCss": ":root {\n  /* --- TYPOGRAPHY --- */\n  --font-family: 'Inter', 'Helvetica Neue', sans-serif;\n  --font-size-label: 14px;\n  --font-size-input: 16px;\n  \n  /* --- COLORS --- */\n  --color-background: #FEF9F0; /* Ben AI Cream */\n  \n  /* Card */\n  --color-card-bg: #FFFFFF;\n  --color-card-border: #000000;\n  --color-card-shadow: rgba(0,0,0,0.05); \n  \n  /* Inputs */\n  --color-label: #000000;\n  --color-input-text: #000000;\n  --color-input-border: #000000;\n  --color-focus-border: #000000;\n  \n  /* Button (Ben AI Style) */\n  --color-submit-btn-bg: #000000;\n  --color-submit-btn-text: #FFFFFF;\n  \n  /* --- SHAPES & BORDERS --- */\n  --border-radius-card: 24px;   /* Rounded Soft Brutalism */\n  --border-radius-input: 12px;  \n  --border-radius-button: 12px;\n  \n  /* --- SPACING --- */\n  --padding-card: 40px;\n  --box-shadow-card: 0px 4px 20px rgba(0,0,0,0.05); /* Soft shadow */\n  --container-width: 550px;\n}\n\n/* --- BACKGROUND --- */\nbody {\n  background-color: #FEF9F0 !important;\n  /* Optional: Subtle grid like the website */\n  background-image: \n    linear-gradient(#E5E0D8 1px, transparent 1px),\n    linear-gradient(90deg, #E5E0D8 1px, transparent 1px) !important;\n  background-size: 40px 40px !important;\n}\n\n/* --- CARD CONTAINER --- */\n.n8n-form-container {\n  border: 2px solid #000000 !important;\n  border-radius: 24px !important;\n  box-shadow: 8px 8px 0px #E2DCD3 !important; /* Offset Shadow */\n}\n\n/* --- INPUTS --- */\ninput, textarea, select {\n  background-color: #FFFFFF !important;\n  border: 2px solid #E5E5E5 !important; /* Softer border initially */\n  border-radius: 12px !important;\n  padding: 14px !important;\n  transition: all 0.2s ease !important;\n  color: #000 !important;\n  font-weight: 500 !important;\n}\n\ninput:focus, textarea:focus, select:focus {\n  outline: none !important;\n  border-color: #000000 !important; /* Hard black on focus */\n  background-color: #FFFFFF !important;\n  box-shadow: 0px 4px 10px rgba(0,0,0,0.1) !important;\n}\n\n/* --- LABELS --- */\nlabel {\n  font-weight: 700 !important;\n  margin-bottom: 8px !important;\n  color: #111 !important;\n  letter-spacing: -0.02em !important;\n}\n\n/* --- SUBMIT BUTTON (Matches \"Book A Call\") --- */\nbutton[type=\"submit\"] {\n  border: 2px solid #000000 !important;\n  background-color: #000000 !important;\n  color: #FFFFFF !important;\n  font-weight: 700 !important;\n  font-size: 16px !important;\n  border-radius: 12px !important;\n  padding: 16px !important;\n  \n  /* The \"Ben AI\" Button Shadow Effect */\n  box-shadow: 0px 4px 0px #FF6B6B !important; /* The Red/Pink pop */\n  \n  transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1) !important;\n  margin-top: 20px !important;\n}\n\nbutton[type=\"submit\"]:hover {\n  transform: translateY(-2px) !important;\n  box-shadow: 0px 6px 0px #FF6B6B !important;\n}\n\nbutton[type=\"submit\"]:active {\n  transform: translateY(2px) !important;\n  box-shadow: 0px 0px 0px #FF6B6B !important;\n}\n\n/* --- HELPER TEXT --- */\n.n8n-form-help-text {\n    font-size: 12px !important;\n    color: #666 !important;\n    margin-top: 6px !important;\n}\n\n/* --- ERROR STATES --- */\n.n8n-form-error-message {\n    color: #FF6B6B !important;\n    font-weight: 600 !important;\n}\ninput.has-error {\n    border-color: #FF6B6B !important;\n}"
+                }
+            },
+            "type": "n8n-nodes-base.formTrigger",
+            "typeVersion": 2.3,
+            "position": [
+                400,
+                -768
+            ],
+            "id": "09a1844e-fec5-4d45-ba68-77e57c295af4",
+            "name": "On form submission",
+            "webhookId": "ae277ea2-5d83-4ce1-96de-764af16536c4"
+        },
+        {
+            "parameters": {
+                "aggregate": "aggregateAllItemData",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.aggregate",
+            "typeVersion": 1,
+            "position": [
+                1824,
+                -944
+            ],
+            "id": "55a245eb-009d-440e-b098-8b49f7b3b26e",
+            "name": "Aggregate"
+        },
+        {
+            "parameters": {
+                "name": "={{ $json.name }}.pdf",
+                "driveId": {
+                    "__rl": true,
+                    "mode": "list",
+                    "value": "My Drive"
+                },
+                "folderId": {
+                    "__rl": true,
+                    "value": "={{ $('Configure Google Drive Folder ').item.json['Drive Folder ID'] }}",
+                    "mode": "id"
+                },
+                "options": {}
+            },
+            "id": "9264c868-d1c2-4313-8d68-09bb698fe064",
+            "name": "Archiving PDF File",
+            "type": "n8n-nodes-base.googleDrive",
+            "position": [
+                1824,
+                -768
+            ],
+            "typeVersion": 3,
+            "credentials": {
+                "googleDriveOAuth2Api": {
+                    "id": "J5CH9CvSrgl29QEf",
+                    "name": "Google Drive [adrita.mahata@gmail.com]"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "operation": "download",
+                "fileId": {
+                    "__rl": true,
+                    "mode": "id",
+                    "value": "={{ $json.id }}"
+                },
+                "options": {}
+            },
+            "id": "43767e1d-3605-4181-9b88-c812c901219a",
+            "name": "Download attachment file",
+            "type": "n8n-nodes-base.googleDrive",
+            "position": [
+                2032,
+                -768
+            ],
+            "typeVersion": 3,
+            "credentials": {
+                "googleDriveOAuth2Api": {
+                    "id": "J5CH9CvSrgl29QEf",
+                    "name": "Google Drive [adrita.mahata@gmail.com]"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true",
+                "authentication": "predefinedCredentialType",
+                "nodeCredentialType": "googleDriveOAuth2Api",
+                "sendQuery": true,
+                "queryParameters": {
+                    "parameters": [
+                        {
+                            "name": "uploadType",
+                            "value": "multipart"
+                        },
+                        {
+                            "name": "supportsAllDrives",
+                            "value": "true"
+                        }
+                    ]
+                },
+                "sendHeaders": true,
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "boundary",
+                            "value": "foo_bar_baz"
+                        }
+                    ]
+                },
+                "sendBody": true,
+                "contentType": "raw",
+                "rawContentType": "multipart/related; boundary=foo_bar_baz",
+                "body": "=--foo_bar_baz\nContent-Type: application/json; charset=UTF-8\n\n{\n  \"name\": \"{{ $json.Today }}\",\n  \"mimeType\": \"application/vnd.google-apps.document\",\n  \"parents\": [\"{{ $json['Drive Folder ID'] }}\"]\n}\n\n--foo_bar_baz\nContent-Type: text/markdown; charset=UTF-8\n\n{{ $('Clean String').item.json.formatted_html }}\n\n--foo_bar_baz--",
+                "options": {}
+            },
+            "id": "e0785921-a930-44e1-abb9-0a24b6200166",
+            "name": "Create document file",
+            "type": "n8n-nodes-base.httpRequest",
+            "position": [
+                1408,
+                -768
+            ],
+            "typeVersion": 4.2,
+            "credentials": {
+                "googleDriveOAuth2Api": {
+                    "id": "J5CH9CvSrgl29QEf",
+                    "name": "Google Drive [adrita.mahata@gmail.com]"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "operation": "download",
+                "fileId": {
+                    "__rl": true,
+                    "mode": "id",
+                    "value": "={{ $json.id }}"
+                },
+                "options": {
+                    "googleFileConversion": {
+                        "conversion": {
+                            "docsToFormat": "application/pdf"
+                        }
+                    }
+                }
+            },
+            "id": "b4ae78d7-4c7e-4099-96d4-1b9b7fa9c761",
+            "name": "Convert document to PDF",
+            "type": "n8n-nodes-base.googleDrive",
+            "position": [
+                1616,
+                -768
+            ],
+            "typeVersion": 3,
+            "credentials": {
+                "googleDriveOAuth2Api": {
+                    "id": "J5CH9CvSrgl29QEf",
+                    "name": "Google Drive [adrita.mahata@gmail.com]"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "1ff0b9a4-7d60-44ec-b047-e49252f1ace9",
+                            "name": "Drive Folder ID",
+                            "type": "string",
+                            "value": "1pYJmpg_dlYofaFjO1HY6A7VoTuT_FC3U"
+                        },
+                        {
+                            "id": "d64a1ac4-15db-4c84-a1db-fbd6b48084f5",
+                            "name": "Today",
+                            "type": "string",
+                            "value": "={{ $now.format(\"ddMMyyyyhhmmss\") }}"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "id": "922f22b2-67fc-4b7b-9591-ba6929097f73",
+            "name": "Configure Google Drive Folder ",
+            "type": "n8n-nodes-base.set",
+            "position": [
+                2240,
+                -944
+            ],
+            "typeVersion": 3.4
+        },
+        {
+            "parameters": {
+                "jsCode": "// 1. Get your data array\nconst data = $('Aggregate').first().json.data;\n\n// 2. Start the HTML string\nlet docContent = \"<html><body style='font-family: Arial, sans-serif; line-height: 1.6;'>\";\n\n// 3. Loop through each item\ndata.forEach(item => {\n    docContent += '<hr style=\"page-break-after: always;\">'; // Page break between items\n    \n    for (const [key, value] of Object.entries(item)) {\n        // Clean up the key\n        const cleanKey = key.replace(/#/g, '').trim();\n        \n        // --- CLEANING THE VALUE (The Fix) ---\n        let cleanValue = String(value);\n        \n        // 1. Remove literal double backslashes (\\\\)\n        cleanValue = cleanValue.replace(/\\\\\\\\/g, ''); \n        \n        // 2. Convert literal \"\\n\" string to HTML break <br>\n        cleanValue = cleanValue.replace(/\\\\n/g, '<br>');\n        \n        // 3. Convert actual newlines to <br> (just in case)\n        cleanValue = cleanValue.replace(/\\n/g, '<br>');\n\n        // --- FORMATTING LOGIC ---\n        \n        if (cleanKey.toLowerCase().includes('title')) {\n            docContent += `<h1 style=\"color: #2c3e50;\">${cleanValue}</h1>`;\n        } \n        else if (cleanKey.toLowerCase().includes('content') || cleanKey.toLowerCase().includes('description')) {\n            docContent += `<p>${cleanValue}</p>`;\n        }\n        else {\n            docContent += `<p><b>${cleanKey}:</b> ${cleanValue}</p>`;\n        }\n    }\n    \n    docContent += \"<br><br>\";\n});\n\ndocContent += \"</body></html>\";\n\nreturn {\n    json: {\n        formatted_html: docContent\n    }\n};"
+            },
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                2032,
+                -944
+            ],
+            "id": "ce80c6b0-eaf5-4049-ab75-199939315f72",
+            "name": "Clean String"
+        },
+        {
+            "parameters": {
+                "content": "#### **Sticky Note 3: Notification System**\n*(Place near the Email/Webhook workflow)*\n\n**Phase 3: Ticket Management Automation**\n* **Trigger:** Webhooks fired from Airtable automations.\n* **Logic:**\n    * **New Ticket:** Generates a custom HTML email with the Inquiry ID and \"Open\" status.\n    * **Closed Ticket:** Generates a \"Resolution\" email when the admin moves the record to \"Closed\" status.\n* **Delivery:** Sends dynamic emails via Gmail using HTML templates.",
+                "height": 416,
+                "width": 272,
+                "color": 6
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                2064,
+                240
+            ],
+            "typeVersion": 1,
+            "id": "dd161a72-2710-4f2c-bcff-6faf36b356ac",
+            "name": "Sticky Note5"
+        },
+        {
+            "parameters": {
+                "path": "5114923a-6f90-474f-bd7e-b546fe909dbe",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 2.1,
+            "position": [
+                336,
+                32
+            ],
+            "id": "18ba7950-3735-4759-ac7c-b91d4a8306fd",
+            "name": "Webhook1",
+            "webhookId": "5114923a-6f90-474f-bd7e-b546fe909dbe"
+        }
+    ],
+    "pinData": {
+        "Edit Fields1": [
+            {
+                "json": {
+                    "Website": "https://www.benai.co/",
+                    "Exclude": "post/.*|blog[/?].*",
+                    "Limit": 30,
+                    "File Name": "ben-ai"
+                }
+            }
+        ],
+        "On form submission": [
+            {
+                "json": {
+                    "Website Link": "https://www.benai.co/",
+                    "Exclude": "post/.*|blog[/?].*",
+                    "Limit": 30,
+                    "File Name": "ben-ai",
+                    "submittedAt": "2025-12-14T23:26:16.575-05:00",
+                    "formMode": "test"
+                }
+            }
+        ],
+        "When chat message received": [
+            {
+                "json": {
+                    "action": "sendMessage",
+                    "sessionId": "d048e05d-7d61-40ea-8411-7d4e8669541e",
+                    "chatInput": "The signup link for the Mentorship Program isn't working on my end and it's showing expired. Can you help me out with that?"
+                }
+            }
+        ]
+    },
+    "connections": {
+        "When clicking ‘Execute workflow’": {
+            "main": [
+                [
+                    {
+                        "node": "Delete Imported File",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "When chat message received": {
+            "main": [
+                [
+                    {
+                        "node": "Check Sentiment",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "OpenRouter1": {
+            "ai_languageModel": [
+                [
+                    {
+                        "node": "Chatbot Agent",
+                        "type": "ai_languageModel",
+                        "index": 0
+                    },
+                    {
+                        "node": "Customer Support",
+                        "type": "ai_languageModel",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Chatbot Agent": {
+            "main": [
+                [
+                    {
+                        "node": "Edit Fields",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Knowledge Base": {
+            "ai_tool": [
+                [
+                    {
+                        "node": "Chatbot Agent",
+                        "type": "ai_tool",
+                        "index": 0
+                    },
+                    {
+                        "node": "Customer Support",
+                        "type": "ai_tool",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Simple Memory": {
+            "ai_memory": [
+                [
+                    {
+                        "node": "Customer Support",
+                        "type": "ai_memory",
+                        "index": 0
+                    },
+                    {
+                        "node": "Check Sentiment",
+                        "type": "ai_memory",
+                        "index": 0
+                    },
+                    {
+                        "node": "Chatbot Agent",
+                        "type": "ai_memory",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Customer Support": {
+            "main": [
+                [
+                    {
+                        "node": "Edit Fields3",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Create Ticket": {
+            "ai_tool": [
+                [
+                    {
+                        "node": "Customer Support",
+                        "type": "ai_tool",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Check Sentiment": {
+            "main": [
+                [
+                    {
+                        "node": "Switch1",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Structured Output Parser": {
+            "ai_outputParser": [
+                [
+                    {
+                        "node": "Check Sentiment",
+                        "type": "ai_outputParser",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Switch1": {
+            "main": [
+                [
+                    {
+                        "node": "Chatbot Agent",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Customer Support",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Chatbot Agent",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Webhook": {
+            "main": [
+                [
+                    {
+                        "node": "Switch2",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Switch2": {
+            "main": [
+                [
+                    {
+                        "node": "Get a record",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Get a record1",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Get a record": {
+            "main": [
+                [
+                    {
+                        "node": "Inputs",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Inputs": {
+            "main": [
+                [
+                    {
+                        "node": "Send a message",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "OpenRouter": {
+            "ai_languageModel": [
+                [
+                    {
+                        "node": "Structured Output Parser",
+                        "type": "ai_languageModel",
+                        "index": 0
+                    },
+                    {
+                        "node": "Check Sentiment",
+                        "type": "ai_languageModel",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Get a record1": {
+            "main": [
+                [
+                    {
+                        "node": "Inputs1",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Inputs1": {
+            "main": [
+                [
+                    {
+                        "node": "Send a message1",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "List File Stores": {
+            "main": [
+                [
+                    {
+                        "node": "Split Out1",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Split Out1": {
+            "main": [
+                []
+            ]
+        },
+        "Create File Store": {
+            "main": [
+                [
+                    {
+                        "node": "Upload File",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Upload File": {
+            "main": [
+                [
+                    {
+                        "node": "Import File",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Edit Fields1": {
+            "main": [
+                [
+                    {
+                        "node": "Crawl a website",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Crawl a website": {
+            "main": [
+                [
+                    {
+                        "node": "Get crawl status1",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Switch": {
+            "main": [
+                [
+                    {
+                        "node": "Split Out",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Wait",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Get crawl status1": {
+            "main": [
+                [
+                    {
+                        "node": "Switch",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Split Out": {
+            "main": [
+                [
+                    {
+                        "node": "Edit Fields2",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Wait": {
+            "main": [
+                [
+                    {
+                        "node": "Get crawl status1",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Edit Fields2": {
+            "main": [
+                [
+                    {
+                        "node": "Aggregate",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Convert to File": {
+            "main": [
+                []
+            ]
+        },
+        "On form submission": {
+            "main": [
+                [
+                    {
+                        "node": "Edit Fields1",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Aggregate": {
+            "main": [
+                [
+                    {
+                        "node": "Clean String",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Archiving PDF File": {
+            "main": [
+                [
+                    {
+                        "node": "Download attachment file",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Create document file": {
+            "main": [
+                [
+                    {
+                        "node": "Convert document to PDF",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Convert document to PDF": {
+            "main": [
+                [
+                    {
+                        "node": "Archiving PDF File",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Configure Google Drive Folder ": {
+            "main": [
+                [
+                    {
+                        "node": "Create document file",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Clean String": {
+            "main": [
+                [
+                    {
+                        "node": "Configure Google Drive Folder ",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Download attachment file": {
+            "main": [
+                [
+                    {
+                        "node": "Create File Store",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Webhook1": {
+            "main": [
+                [
+                    {
+                        "node": "Check Sentiment",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "active": true,
+    "settings": {
+        "executionOrder": "v1"
+    },
+    "versionId": "599c6531-b943-4b91-b7cd-6805cea0d542",
+    "meta": {
+        "templateCredsSetupCompleted": true,
+        "instanceId": "a226ccd2b47f2505e743dd72896ae1c385e1d543b95f0badc72e1ad42c93a962"
+    },
+    "id": "bnfyICzUFYrWiT3B",
+    "tags": []
+}

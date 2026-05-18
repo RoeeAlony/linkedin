@@ -1,0 +1,4 @@
+tenant admin adds rules
+on first open, send webhook with meta data
+if not opened after 24 hours, send webhook with meta data
+if opened after 24 hours, send webhook with meta data

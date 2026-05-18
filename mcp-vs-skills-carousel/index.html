@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MCP vs Skills - LinkedIn Carousel</title>
+    <meta
+      name="description"
+      content="An editorial-style LinkedIn carousel explaining the difference between MCPs and skills."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Teko:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="utility-bar">
+      <div>
+        <strong>LinkedIn carousel draft</strong>
+        <span>7 portrait slides, ready to refine or export</span>
+      </div>
+      <div class="utility-chip">Topic: MCP vs Skills</div>
+    </div>
+
+    <main class="deck">
+      <section class="slide cover">
+        <header class="slide-meta">
+          <span class="eyebrow">AI Agent Building Blocks</span>
+          <span class="page">01</span>
+        </header>
+
+        <div class="slide-body cover-layout">
+          <div class="title-block">
+            <p class="kicker">Most people mix these up.</p>
+            <h1>MCP<br />vs<br />Skills</h1>
+          </div>
+
+          <aside class="callout">
+            <p class="callout-label">The short version</p>
+            <p class="callout-text">
+              MCP gives an agent access to the outside world.
+              <span>Skills give it a reusable way to think, structure work, and respond.</span>
+            </p>
+          </aside>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Swipe for the practical difference</span>
+          <span>linkedin carousel concept</span>
+        </footer>
+      </section>
+
+      <section class="slide split warm">
+        <header class="slide-meta">
+          <span class="eyebrow">The Simplest Difference</span>
+          <span class="page">02</span>
+        </header>
+
+        <div class="slide-body two-up">
+          <article class="panel">
+            <p class="panel-tag">MCP</p>
+            <h2>A live connection layer</h2>
+            <p class="lead">
+              It lets the agent reach tools, files, APIs, databases, or apps that exist outside the prompt.
+            </p>
+            <ul class="checklist">
+              <li>Pulls real data</li>
+              <li>Takes actions in systems</li>
+              <li>Extends what the agent can touch</li>
+            </ul>
+            <div class="question-box">Answers: "What can the agent access?"</div>
+          </article>
+
+          <article class="panel dark">
+            <p class="panel-tag">Skills</p>
+            <h2>A reusable operating playbook</h2>
+            <p class="lead">
+              They package instructions, patterns, tone, workflows, and judgment so the agent works better.
+            </p>
+            <ul class="checklist">
+              <li>Improves consistency</li>
+              <li>Encodes team know-how</li>
+              <li>Extends how the agent behaves</li>
+            </ul>
+            <div class="question-box">Answers: "How should the agent work?"</div>
+          </article>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Capability vs behavior</span>
+          <span>not the same thing</span>
+        </footer>
+      </section>
+
+      <section class="slide diagram">
+        <header class="slide-meta">
+          <span class="eyebrow">When MCP Matters</span>
+          <span class="page">03</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="section-heading">
+            <h2>Use MCP when the agent needs reach.</h2>
+            <p>
+              MCP is about connecting the model to real systems so it can inspect, retrieve, or act.
+            </p>
+          </div>
+
+          <div class="flow-board">
+            <div class="node agent-node">
+              <span class="node-label">Agent</span>
+              <strong>Reasoning + task</strong>
+            </div>
+            <div class="connector">through MCP</div>
+            <div class="tool-grid">
+              <div class="tool-card">GitHub</div>
+              <div class="tool-card">Notion</div>
+              <div class="tool-card">Drive</div>
+              <div class="tool-card">Internal API</div>
+              <div class="tool-card">Database</div>
+              <div class="tool-card">Browser</div>
+            </div>
+          </div>
+
+          <div class="caption-strip">
+            <span>Examples</span>
+            <p>Read tickets. Query docs. Fetch metrics. Update records. Trigger actions.</p>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>MCP changes what the agent can do</span>
+          <span>access layer</span>
+        </footer>
+      </section>
+
+      <section class="slide diagram cool">
+        <header class="slide-meta">
+          <span class="eyebrow">When Skills Matter</span>
+          <span class="page">04</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="section-heading">
+            <h2>Use skills when the agent needs judgment.</h2>
+            <p>
+              Skills package repeatable expertise so the output is sharper, more consistent, and easier to trust.
+            </p>
+          </div>
+
+          <div class="skill-scape">
+            <div class="skill-core">
+              <span class="node-label">Skill Pack</span>
+              <strong>Instructions + workflow + style</strong>
+            </div>
+
+            <div class="skill-card top-left">Code review checklist</div>
+            <div class="skill-card top-right">Landing page design taste</div>
+            <div class="skill-card bottom-left">Support triage flow</div>
+            <div class="skill-card bottom-right">Internal writing standards</div>
+          </div>
+
+          <div class="caption-strip inverted">
+            <span>Examples</span>
+            <p>Review like a senior engineer. Write in company voice. Follow a proven debugging flow.</p>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Skills change how the agent works</span>
+          <span>behavior layer</span>
+        </footer>
+      </section>
+
+      <section class="slide compare warm">
+        <header class="slide-meta">
+          <span class="eyebrow">What Each One Solves</span>
+          <span class="page">05</span>
+        </header>
+
+        <div class="slide-body compare-grid">
+          <div class="compare-panel">
+            <p class="mini-label">MCP</p>
+            <h2>Expands access</h2>
+            <div class="stat-line">Connects the agent to real tools and data.</div>
+            <div class="metric-card">
+              <span class="metric-title">Think:</span>
+              <p>"Can the agent see it, query it, or change it?"</p>
+            </div>
+          </div>
+
+          <div class="compare-panel dark">
+            <p class="mini-label">Skills</p>
+            <h2>Expands expertise</h2>
+            <div class="stat-line">Packages know-how into repeatable execution.</div>
+            <div class="metric-card">
+              <span class="metric-title">Think:</span>
+              <p>"Will the agent handle this with the right method and quality bar?"</p>
+            </div>
+          </div>
+
+          <div class="axis-strip">
+            <div>
+              <span class="axis-title">MCP</span>
+              <p>Capabilities, integrations, actions, real-time context</p>
+            </div>
+            <div>
+              <span class="axis-title">Skills</span>
+              <p>Patterns, standards, workflows, style, judgment</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>One extends reach</span>
+          <span>the other extends craft</span>
+        </footer>
+      </section>
+
+      <section class="slide stack">
+        <header class="slide-meta">
+          <span class="eyebrow">Best Together</span>
+          <span class="page">06</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="section-heading">
+            <h2>The strongest workflows use both.</h2>
+            <p>
+              A skill tells the agent how to approach the job. MCP gives it the systems needed to actually do it.
+            </p>
+          </div>
+
+          <div class="workflow">
+            <div class="workflow-step">
+              <span class="step-no">01</span>
+              <strong>Skill frames the work</strong>
+              <p>"Review this PR like a backend lead."</p>
+            </div>
+            <div class="workflow-step">
+              <span class="step-no">02</span>
+              <strong>MCP brings context</strong>
+              <p>GitHub, tickets, docs, and tests are pulled in.</p>
+            </div>
+            <div class="workflow-step">
+              <span class="step-no">03</span>
+              <strong>Agent executes better</strong>
+              <p>The result is informed, consistent, and actionable.</p>
+            </div>
+          </div>
+
+          <div class="example-banner">
+            <span>Real takeaway</span>
+            <p>Skills without MCP can be smart but blind. MCP without skills can be connected but sloppy.</p>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Use both for real production workflows</span>
+          <span>better together</span>
+        </footer>
+      </section>
+
+      <section class="slide outro">
+        <header class="slide-meta">
+          <span class="eyebrow">Rule Of Thumb</span>
+          <span class="page">07</span>
+        </header>
+
+        <div class="slide-body outro-layout">
+          <div class="outro-copy">
+            <p class="kicker">Keep this mental model:</p>
+            <h2>If you are connecting systems, think <span>MCP</span>.</h2>
+            <h2>If you are packaging expertise, think <span>skills</span>.</h2>
+          </div>
+
+          <div class="engagement-card">
+            <p class="engagement-label">Conversation starter</p>
+            <p class="engagement-question">Which one are you using more right now?</p>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Built for LinkedIn carousel export</span>
+          <span>edit the copy to match your voice</span>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>

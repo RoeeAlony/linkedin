@@ -1,0 +1,5 @@
+price tracker
+seo for all products w/ product description generator
+ad generator
+
+the template has customizeable ai chatbot w/ tickets 

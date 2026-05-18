@@ -1,0 +1,3 @@
+take excel, convert it into list, send whatsapp msg to all of them, can add rules to all or each one.
+whatsapp notify on click.
+emails notify on open and on click.
